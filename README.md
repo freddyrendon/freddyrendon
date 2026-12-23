@@ -27,9 +27,9 @@ A site and content manager for a mental health AI service, built by a team of fi
 
 - **2023:** I built the deploy pipeline. Each push to `main` built a Docker image, pushed it to AWS ECR, and updated the live EC2 server with its database migrations.
 - **2026:** I moved it to Postgres and added health checks that tell "the app is down" from "the database is down". CI now boots the real container and freezes its database to prove the app keeps responding.
-- **Kubernetes:** [the manifests](https://github.com/freddyrendon/aurora-platform) cover Postgres, storage, migrations and the app, with health probes that restart a stuck copy or stop sending it visitors.
+- **Kubernetes:** it runs from [a Helm chart](https://github.com/freddyrendon/aurora-platform) on a local cluster. I tested an upgrade, a broken release and a rollback under live traffic: 3,138 requests, none failed. CI repeats the upgrade test on pull requests and checks that no data is lost.
 
-`Flask` `React` `PostgreSQL` `Docker` `Kubernetes` `AWS` `GitHub Actions`
+`Flask` `React` `PostgreSQL` `Docker` `Kubernetes` `Helm` `AWS` `GitHub Actions`
 
 ### [Lani's Auto Detailing](https://github.com/freddyrendon/lanis-detailing): a real business, [live now](https://www.lanisdetailing.com)
 
@@ -40,20 +40,24 @@ My brother and I detail cars across Brooklyn and Queens. Booking used to mean ph
 
 `React` `Vite` `Vercel`
 
-### [EventCube](https://github.com/freddyrendon/EventCube): find, save and host events
+### [EventCube](https://github.com/freddyrendon/EventCube): event discovery and ticketing
 
-An Eventbrite-style app where anyone can browse by date, city or category, save events and host their own.
+An Eventbrite-style app. Browse by date, city or category, get tickets through a demo checkout, manage your orders, and host your own events.
 
 - **Gets time zones right.** Events keep their local time, and "this weekend" means the visitor's weekend.
-- **Tracks ticket inventory.** Each ticket type has a price, a limit and a sales deadline, and hosts can't cut the limit below what's already sold.
+- **Never oversells.** Checkout locks the ticket rows in Postgres, and a test races two buyers for the last seat to prove only one gets it.
 - **Locked down.** Only the host can change an event, and forged requests are rejected.
-- **150+ automated tests**, plus security scans on every pull request.
+- **200+ automated tests**, plus security scans on every pull request.
 
 `Rails 8` `React` `Redux Toolkit` `PostgreSQL` `Docker`
 
 ### [GetFit](https://github.com/freddyrendon/getfit): a workout planner
 
-Tap a muscle on the body diagram, find an exercise in a library of 897, and follow workout plans with sets, reps, weight and rest for each one. Logins use secure cookies that page scripts can't read. I built the backend on the original four-person team, then rebuilt the whole app.
+Tap a muscle on the body diagram, pick from 897 exercises, and build a plan with sets, reps, weight and rest for each one. I worked on the backend of the original four-person team project, then rebuilt the whole app.
+
+- **Made for the gym.** Big buttons and simple up/down reordering work one-handed on a phone.
+- **Doesn't lose your work.** If a save fails, everything you typed stays, and errors show on the exact exercise that needs fixing.
+- **190+ automated tests** across the API and the interface.
 
 `React` `Express` `MongoDB`
 
