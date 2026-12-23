@@ -8,9 +8,9 @@ I started out as a field engineer, fixing RF hardware with an oscilloscope. I st
 
 ## Projects
 
-### [Help Desk](https://github.com/freddyrendon/helpdesk/pull/1): a Zendesk-style support platform
+### [Help Desk](https://github.com/freddyrendon/helpdesk/tree/revamp): a Zendesk-style support platform
 
-<a href="https://github.com/freddyrendon/helpdesk/pull/1"><img src="https://raw.githubusercontent.com/freddyrendon/helpdesk/13bea232cc340a6816180defa3e58a5a51059976/docs/screenshots/queue-light.png" width="49%" alt="Ticket queue with filters, priorities and SLA timers"></a> <a href="https://github.com/freddyrendon/helpdesk/pull/1"><img src="https://raw.githubusercontent.com/freddyrendon/helpdesk/13bea232cc340a6816180defa3e58a5a51059976/docs/screenshots/dashboard.png" width="49%" alt="Analytics dashboard with backlog, response times and SLA attainment"></a>
+<a href="https://github.com/freddyrendon/helpdesk/tree/revamp"><img src="https://raw.githubusercontent.com/freddyrendon/helpdesk/13bea232cc340a6816180defa3e58a5a51059976/docs/screenshots/queue-light.png" width="49%" alt="Ticket queue with filters, priorities and SLA timers"></a> <a href="https://github.com/freddyrendon/helpdesk/tree/revamp"><img src="https://raw.githubusercontent.com/freddyrendon/helpdesk/13bea232cc340a6816180defa3e58a5a51059976/docs/screenshots/dashboard.png" width="49%" alt="Analytics dashboard with backlog, response times and SLA attainment"></a>
 
 Agents work a live ticket queue, customers get their own portal, and managers see response times and missed deadlines.
 
@@ -19,17 +19,17 @@ Agents work a live ticket queue, customers get their own portal, and managers se
 - **Gives every demo visitor a private copy.** About 400 sample tickets are cloned in SQL, then deleted after 24 idle hours.
 - **Tested end to end** with 800+ automated tests across RSpec, Vitest and Playwright.
 
-`Rails 8` `React 19` `TypeScript` `PostgreSQL` `WebSockets` · *Rebuild in review; hosted demo coming*
+`Rails 8` `React 19` `TypeScript` `PostgreSQL` `WebSockets`
 
-### [Aurora](https://github.com/team-8-hackathon/Aurora-App): a hackathon winner, now being made production-ready
+### [Aurora](https://github.com/team-8-hackathon/Aurora-App): a hackathon winner, hardened for production
 
 A site and content manager for a mental health AI service, built by a team of five. It won App Academy's Fall 2023 hackathon.
 
 - **2023:** I built the deploy pipeline. Each push to `main` built a Docker image, pushed it to AWS ECR, and updated the live EC2 server with its database migrations.
 - **2026:** I moved it to Postgres and added health checks that tell "the app is down" from "the database is down". CI now boots the real container and freezes its database to prove the app keeps responding.
-- **Next:** running it on [Kubernetes](https://github.com/freddyrendon/aurora-platform) with Helm, Argo CD and Terraform.
+- **Kubernetes:** [the manifests](https://github.com/freddyrendon/aurora-platform) cover Postgres, storage, migrations and the app, with health probes that restart a stuck copy or stop sending it visitors.
 
-`Flask` `React` `PostgreSQL` `Docker` `AWS` `GitHub Actions`
+`Flask` `React` `PostgreSQL` `Docker` `Kubernetes` `AWS` `GitHub Actions`
 
 ### [Lani's Auto Detailing](https://github.com/freddyrendon/lanis-detailing): a real business, [live now](https://www.lanisdetailing.com)
 
@@ -42,17 +42,18 @@ My brother and I detail cars across Brooklyn and Queens. Booking used to mean ph
 
 ### [EventCube](https://github.com/freddyrendon/EventCube): find, save and host events
 
-I'm taking my older Eventbrite-style app to Rails 8 one reviewed pull request at a time.
+An Eventbrite-style app where anyone can browse by date, city or category, save events and host their own.
 
 - **Gets time zones right.** Events keep their local time, and "this weekend" means the visitor's weekend.
-- **Closed real security gaps.** Only the host can change an event, and forged requests are rejected.
-- **150+ automated tests**, plus security scans on every pull request. Ticketing is next.
+- **Tracks ticket inventory.** Each ticket type has a price, a limit and a sales deadline, and hosts can't cut the limit below what's already sold.
+- **Locked down.** Only the host can change an event, and forged requests are rejected.
+- **150+ automated tests**, plus security scans on every pull request.
 
 `Rails 8` `React` `Redux Toolkit` `PostgreSQL` `Docker`
 
 ### [GetFit](https://github.com/freddyrendon/getfit): a workout planner
 
-I was a backend developer on the original four-person team in 2022. I'm now rebuilding it with a tap-a-muscle body diagram, a searchable library of 897 exercises and secure cookie logins.
+Tap a muscle on the body diagram, find an exercise in a library of 897, and follow workout plans with sets, reps, weight and rest for each one. Logins use secure cookies that page scripts can't read. I built the backend on the original four-person team, then rebuilt the whole app.
 
 `React` `Express` `MongoDB`
 
