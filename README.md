@@ -1,10 +1,23 @@
 # Hi, I'm Freddy Rendon
 
-**Full-stack software engineer in New York City.** I build web apps from the database to the deploy. My background is in electrical engineering and networking, so I like knowing how the whole system works.
-
-**I'm open to software engineering roles.**
+**Software engineer in New York City. I build full-stack apps and the test automation that keeps them working.** I'm a QA / Software Engineer II at QA Wolf, with 3+ years in software after nearly three as a field engineer working on RF hardware and networks.
 
 [Portfolio](https://portfolio-blond-seven-13.vercel.app) · [LinkedIn](https://www.linkedin.com/in/freddy-rendon-3302a9234/) · [Email](mailto:frendonjr03@gmail.com)
+
+## Highlights
+
+- **Cut test suite run time by about 50%** by re-architecting a Playwright framework around page objects and shared locators
+- **Investigated 6,240+ test failures in one quarter**, 52% of my four-person team's total, separating real bugs from flaky tests
+- **Built AI agent workflows** with Claude Code to automate migrations across 1,200+ test flows
+- **Won App Academy's Fall 2023 hackathon** with Aurora, where I built the CI/CD pipeline to AWS
+
+## Experience
+
+| Role | Company | Dates |
+|---|---|---|
+| QA / Software Engineer II | QA Wolf | Aug 2024 – Present |
+| Software Engineer | Opal Solutions | Dec 2022 – Mar 2024 |
+| Field Engineer | Checkpoint Systems | Jun 2018 – Mar 2021 |
 
 ## Featured work
 
@@ -31,7 +44,8 @@ A mental health AI product site built by a team of five at a hackathon. I'm now 
 
 ## Tools
 
-- **Languages:** JavaScript, TypeScript, Ruby, Python, SQL
+- **Languages:** JavaScript, TypeScript, Ruby, Python, C#, SQL
 - **Web:** React, Redux, Rails, Node, Express, Flask
+- **Testing:** Playwright, Pytest
 - **Data:** PostgreSQL, MongoDB
-- **Infrastructure:** Docker, GitHub Actions, AWS, learning Kubernetes
+- **Infrastructure:** Docker, Kubernetes, Helm, AWS, GitHub Actions, Jenkins, Linux
