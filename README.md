@@ -8,11 +8,11 @@ I started out as a field engineer, fixing RF hardware with an oscilloscope. I st
 
 ## Projects
 
-### [Help Desk](https://github.com/freddyrendon/helpdesk/tree/revamp): a Zendesk-style support platform
+### [Help Desk](https://github.com/freddyrendon/helpdesk): a Zendesk-style support platform
 
-<a href="https://github.com/freddyrendon/helpdesk/tree/revamp"><img src="https://raw.githubusercontent.com/freddyrendon/helpdesk/13bea232cc340a6816180defa3e58a5a51059976/docs/screenshots/queue-light.png" width="49%" alt="Ticket queue with filters, priorities and SLA timers"></a> <a href="https://github.com/freddyrendon/helpdesk/tree/revamp"><img src="https://raw.githubusercontent.com/freddyrendon/helpdesk/13bea232cc340a6816180defa3e58a5a51059976/docs/screenshots/dashboard.png" width="49%" alt="Analytics dashboard with backlog, response times and SLA attainment"></a>
+<a href="https://github.com/freddyrendon/helpdesk"><img src="https://raw.githubusercontent.com/freddyrendon/helpdesk/main/docs/screenshots/queue-light.png" width="49%" alt="Ticket queue with filters, priorities and SLA timers"></a> <a href="https://github.com/freddyrendon/helpdesk"><img src="https://raw.githubusercontent.com/freddyrendon/helpdesk/main/docs/screenshots/dashboard.png" width="49%" alt="Analytics dashboard with backlog, response times and SLA attainment"></a>
 
-Agents work a live ticket queue, customers get their own portal, and managers see response times and missed deadlines.
+Agents work a ticket queue that updates live, customers get their own portal and help center, and managers see response times, missed deadlines and satisfaction scores. Admins can set rules that assign, tag and prioritize tickets automatically.
 
 - **Keeps companies' data apart.** Every record belongs to one organization, and asking for another's returns a 404. Browser tests check it.
 - **Counts deadlines in business hours.** SLA timers follow each organization's opening hours and time zone, so a ticket sent Friday night isn't late by Saturday morning.
