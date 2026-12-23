@@ -27,7 +27,7 @@ A site and content manager for a mental health AI service, built by a team of fi
 
 - **2023:** I built the deploy pipeline. Each push to `main` built a Docker image, pushed it to AWS ECR, and updated the live EC2 server with its database migrations.
 - **2026:** I moved it to Postgres and added health checks that tell "the app is down" from "the database is down". CI now boots the real container and freezes its database to prove the app keeps responding.
-- **Kubernetes:** it runs from [a Helm chart](https://github.com/freddyrendon/aurora-platform) on a local cluster. I tested an upgrade, a broken release and a rollback under live traffic: 3,138 requests, none failed. CI repeats the upgrade test on pull requests and checks that no data is lost.
+- **Kubernetes:** it runs from [a Helm chart](https://github.com/freddyrendon/aurora-platform) on a local cluster. I tested an upgrade, a broken release and a rollback under simulated traffic: 3,138 requests, none failed. CI repeats the upgrade test on pull requests and checks that no data is lost.
 
 `Flask` `React` `PostgreSQL` `Docker` `Kubernetes` `Helm` `AWS` `GitHub Actions`
 
